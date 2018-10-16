@@ -31,6 +31,10 @@ Many developers use the terms "type parameter" and "type argument" interchangeab
 ```
 public <T extends Shape> void addIfPretty(List<? super T> list, T shape) { … }
 ```
+```
+TreeSet(Comparator<? super E> c) 
+```
+This can be done by a Comparator<String>, but a Comparator<Object> will do just as well. This code allows any applicable comparator to be used.
 
 ```
 public void drawAll(List<Shape> shapes) {
