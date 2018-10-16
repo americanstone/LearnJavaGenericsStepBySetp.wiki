@@ -85,5 +85,6 @@ https://stackoverflow.com/questions/3486689/java-bounded-wildcards-or-bounded-ty
 * if the type requires a lowerbound, you have no choice but to use bounded wildcard
 * "Producers" have upperbounds, "consumers" have lowerbounds
 * Do not use wildcard in return types
-
+* You always want to use Comparable<? super T>.
+* In general, if you have an API that only uses a type parameter T as an argument, its uses should take advantage of lower bounded wildcards (? super T). Conversely, if the API only returns T, you'll give your clients more flexibility by using upper bounded wildcards (? extends T).
 
