@@ -16,17 +16,31 @@ A parameterized type is created the first time it is needed by a reflective meth
 Instances of classes that implement this interface must implement an equals() method that equates any two instances that share the same generic type declaration and have equal type parameters.
 
 
-type parameter 
+### type parameter 
 
-class name<T1, T2, ..., Tn> { /* ... */ }
+`class name<T1, T2, ..., Tn> { /* ... */ }`
 
-Type Parameter and Type Argument Terminology:
+### Type Parameter and Type Argument Terminology
 
- Many developers use the terms "type parameter" and "type argument" interchangeably, but these terms are not the same. When coding, one provides type arguments in order to create a parameterized type. Therefore, the T in Foo<T> is a type parameter and the String in Foo<String> f is a type argument. This lesson observes this definition when using these terms.
+Many developers use the terms "type parameter" and "type argument" interchangeably, but these terms are not the same. When coding, one provides type arguments in order to create a parameterized type. Therefore, the T in Foo<T> is a type parameter and the String in Foo<String> f is a type argument. This lesson observes this definition when using these terms.
 
-Quotes from Effective Java 2nd Edition, Item 28: Use bounded wildcards to increase API flexibility:
+### Use bounded wildcards to increase API flexibility
 
-public <T extends Shape> void addIfPretty(List<? super T> list, T shape) { … }
+`public <T extends Shape> void addIfPretty(List<? super T> list, T shape) { … }`
+
+`public void drawAll(List<Shape> shapes) {`
+    `for (Shape s: shapes) {`
+        `s.draw(this);`
+   `}`
+`}`
+
+always use following wildcard with bound 
+
+`public void drawAll(List<? extends Shape> shapes) {`
+    `...`
+`}`
+
+Now drawAll() will accept lists of any subclass of Shape, so we can now call it on a List<Circle> if we want
 
 
 1.https://docs.oracle.com/javase/tutorial/java/generics/index.html
@@ -44,13 +58,4 @@ https://stackoverflow.com/questions/3486689/java-bounded-wildcards-or-bounded-ty
 * "Producers" have upperbounds, "consumers" have lowerbounds
 * Do not use wildcard in return types
 
-public void drawAll(List<Shape> shapes) {
-    for (Shape s: shapes) {
-        s.draw(this);
-   }
-}
-always use following wildcard with bound 
-Now drawAll() will accept lists of any subclass of Shape, so we can now call it on a List<Circle> if we want
-public void drawAll(List<? extends Shape> shapes) {
-    ...
-}
+
