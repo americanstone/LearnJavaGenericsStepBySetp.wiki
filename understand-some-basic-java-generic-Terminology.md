@@ -51,7 +51,7 @@ public void drawAll(List<? extends Shape> shapes) {
 Now drawAll() will accept lists of any subclass of Shape, so we can now call it on a List<Circle> if we want
 
 
-### what's the differences between Collection<?> and Collection<T>
+### what's the differences between Collection<?> and Collection`<T>`
 
 you cannot just shove objects into a collection of unknown type
 
