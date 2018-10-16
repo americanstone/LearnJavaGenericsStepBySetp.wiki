@@ -74,7 +74,23 @@ static <T> void fromArrayToCollection2(T[] a, Collection<T> c) {
 	}
 }
 ```
-
+### when should I use generic methods, and when should I use wildcard types?
+The return type doesn't depend on the type parameter, nor does any other argument to the method (in this case, there simply is only one argument). This tells us that the type argument is being used for polymorphism; its only effect is to allow a variety of actual argument types to be used at different invocation sites. If that is the case, one should use wildcards. Wildcards are designed to support flexible subtyping, which is what we're trying to express here.
+Collection libraries
+```
+interface Collection<E> {
+    public boolean containsAll(Collection<?> c);
+    public boolean addAll(Collection<? extends E> c);
+}
+```
+We could have used generic methods here instead:
+```
+interface Collection<E> {
+    public <T> boolean containsAll(Collection<T> c);
+    public <T extends E> boolean addAll(Collection<T> c);
+    // Hey, type variables can have bounds too!
+}
+```
 1.https://docs.oracle.com/javase/tutorial/java/generics/index.html
 2.https://docs.oracle.com/javase/tutorial/extra/generics/index.html
 
