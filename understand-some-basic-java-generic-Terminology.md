@@ -6,6 +6,18 @@ public foo(Consumer<T> consumer) {
 }
 ```
 
+### Are There Any Situations Where Generic Type Information is Available at Runtime?
+There is one situation where a generic type is available at runtime. This is when a generic type is part of the class signature like so:
+
+```
+public class CatCage implements Cage<Cat>
+```
+By using reflection, we get this type parameter:
+
+```
+(Class<T>) ((ParameterizedType) getClass()
+  .getGenericSuperclass()).getActualTypeArguments()[0];
+```
 ### Type 
 
 Type is the common superinterface for all types in the Java programming language. These include raw types, parameterized types, array types, type variables and primitive types
