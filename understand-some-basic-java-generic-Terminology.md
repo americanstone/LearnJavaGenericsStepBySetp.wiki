@@ -47,17 +47,21 @@ Now drawAll() will accept lists of any subclass of Shape, so we can now call it 
 
 you cannot just shove objects into a collection of unknown type
 
-`static void fromArrayToCollection(Object[] a, Collection<?> c) {
+```
+static void fromArrayToCollection(Object[] a, Collection<?> c) {
 	for (Object o : a) {
 		c.add(o); // compile-time error`
 	}
-}`
+}
+```
 
-```static <T> void fromArrayToCollection2(T[] a, Collection<T> c) {
+```
+static <T> void fromArrayToCollection2(T[] a, Collection<T> c) {
 	for (T o : a) {
 		c.add(o); // Correct
 	}
-}```
+}
+```
 
 1.https://docs.oracle.com/javase/tutorial/java/generics/index.html
 2.https://docs.oracle.com/javase/tutorial/extra/generics/index.html
