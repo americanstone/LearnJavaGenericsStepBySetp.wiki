@@ -18,7 +18,9 @@ Instances of classes that implement this interface must implement an equals() me
 
 ### type parameter 
 
-`class name<T1, T2, ..., Tn> { /* ... */ }`
+```
+class name<T1, T2, ..., Tn> { /* ... */ }
+```
 
 ### Type Parameter and Type Argument Terminology
 
@@ -26,19 +28,25 @@ Many developers use the terms "type parameter" and "type argument" interchangeab
 
 ### Use bounded wildcards to increase API flexibility
 
-`public <T extends Shape> void addIfPretty(List<? super T> list, T shape) { … }`
+```
+public <T extends Shape> void addIfPretty(List<? super T> list, T shape) { … }
+```
 
-`public void drawAll(List<Shape> shapes) {`
-    `for (Shape s: shapes) {`
-        `s.draw(this);`
-   `}`
-`}`
+```
+public void drawAll(List<Shape> shapes) {
+    for (Shape s: shapes) {
+        s.draw(this);
+   }
+}
+```
 
 always use following wildcard with bound 
 
-`public void drawAll(List<? extends Shape> shapes) {`
-    `...`
-`}`
+```
+public void drawAll(List<? extends Shape> shapes) {
+    ...
+}
+```
 
 Now drawAll() will accept lists of any subclass of Shape, so we can now call it on a List<Circle> if we want
 
