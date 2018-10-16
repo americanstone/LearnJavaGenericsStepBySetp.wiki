@@ -1,3 +1,10 @@
+### the generic type information is not available at runtime
+it is impossible
+```
+public foo(Consumer<T> consumer) {
+   Type type = consumer.getGenericTypeParameter()
+}
+```
 
 ### Type 
 
