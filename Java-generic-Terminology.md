@@ -1,3 +1,4 @@
+## notes when I was trying to understand and master java genric :) at least I tried!!
 ### the generic type information is not available at runtime
 it is impossible
 ```
@@ -127,3 +128,5 @@ https://stackoverflow.com/questions/3486689/java-bounded-wildcards-or-bounded-ty
 * You always want to use Comparable<? super T>.
 * In general, if you have an API that only uses a type parameter T as an argument, its uses should take advantage of lower bounded wildcards (? super T). Conversely, if the API only returns T, you'll give your clients more flexibility by using upper bounded wildcards (? extends T).
 
+### what is self type and how it useful
+https://www.sitepoint.com/self-types-with-javas-generics/
